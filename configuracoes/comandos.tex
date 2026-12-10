@@ -1,0 +1,109 @@
+% ==========================================================
+% COMANDOS E AMBIENTES MATEMÁTICOS
+% ==========================================================
+
+% ----------------------------------------------------------
+% Conjuntos numéricos
+% ----------------------------------------------------------
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% ----------------------------------------------------------
+% Operadores matemáticos
+% ----------------------------------------------------------
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\senh}{senh}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\cotg}{cotg}
+\DeclareMathOperator{\arctg}{arctg}
+
+\DeclareMathOperator{\posto}{posto}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\argmin}{arg\,min}
+\DeclareMathOperator{\argmax}{arg\,max}
+
+% ----------------------------------------------------------
+% Ambientes matemáticos
+% ----------------------------------------------------------
+
+\theoremstyle{plain}
+
+\newtheorem{teorema}{Teorema}[chapter]
+
+\newtheorem{lema}[teorema]{Lema}
+
+\newtheorem{proposicao}[teorema]{Proposição}
+
+\newtheorem{corolario}[teorema]{Corolário}
+
+\renewcommand{\lstlistlistingname}{Lista de códigos-fonte}
+
+% ----------------------------------------------------------
+% Definições
+% ----------------------------------------------------------
+
+\theoremstyle{definition}
+
+\newtheorem{definicao}[teorema]{Definição}
+
+\newtheorem{exemplo}[teorema]{Exemplo}
+
+\newtheorem{notamat}[teorema]{Nota}
+
+
+% Tradução de algoritmos e códigos-fonte para português
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Lista de algoritmos}
+\renewcommand{\lstlistingname}{Código}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+
+% ----------------------------------------------------------
+% Observações
+% ----------------------------------------------------------
+
+\theoremstyle{remark}
+
+\newtheorem{observacao}[teorema]{Observação}
+
+% ----------------------------------------------------------
+% Comandos para facilitar referências
+% ----------------------------------------------------------
+
+\newcommand{\refsec}[1]{Seção~\ref{#1}}
+
+\newcommand{\reffig}[1]{Figura~\ref{#1}}
+
+\newcommand{\reftab}[1]{Tabela~\ref{#1}}
+
+\renewcommand{\refeq}[1]{Equação~\eqref{#1}}
+
+% ----------------------------------------------------------
+% Código-fonte
+% ----------------------------------------------------------
+
+\lstset{
+    inputencoding=utf8,
+    extendedchars=true,
+    backgroundcolor=\color{CodigoFundo},
+    basicstyle=\ttfamily\small,
+    commentstyle=\color{CodigoComentario},
+    keywordstyle=\bfseries,
+    numbers=left,
+    numberstyle=\tiny,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {à}{{\`a}}1 {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1
+        {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}

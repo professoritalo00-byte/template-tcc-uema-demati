@@ -1,0 +1,116 @@
+\documentclass[
+    12pt,
+    openright,
+    oneside,
+    a4paper,
+    brazil,
+    sumario=tradicional
+]{abntex2}
+
+
+
+% ==========================================================
+% INFORMAÇÕES DO TRABALHO
+% ==========================================================
+
+\newcommand{\nomeautor}{Nome Completo do Aluno}
+\newcommand{\titulotcc}{Título do Trabalho de Conclusão de Curso}
+
+% Se o orientador for Mestre:
+\newcommand{\nomeorientador}{Prof. Me. Nome Completo}
+
+% Se o orientador for Doutor:
+% \newcommand{\nomeorientador}{Prof. Dr. Nome Completo do Orientador}
+
+\newcommand{\nomecoorientador}{Nome Completo do Coorientador}
+\newcommand{\curso}{Matemática Licenciatura}
+\newcommand{\campus}{São Luís}
+\newcommand{\ano}{2026}
+
+% ==========================================================
+% CONFIGURAÇÕES DO TEMPLATE
+% ==========================================================
+
+\input{configuracoes/pacotes}
+\input{configuracoes/gerais}
+\input{configuracoes/comandos}
+
+% ==========================================================
+% INÍCIO DO DOCUMENTO
+% ==========================================================
+
+\begin{document}
+
+% ==========================================================
+% ELEMENTOS PRÉ-TEXTUAIS
+% ==========================================================
+
+\pretextual
+
+\input{pre-textuais/capa}
+
+\input{pre-textuais/folha-rosto}
+
+\input{pre-textuais/ficha-catalografica}
+
+\input{pre-textuais/folha-aprovacao}
+
+%Opcional - dedicatoria, agradecimentos, epigrafe %
+\input{pre-textuais/dedicatoria} 
+\input{pre-textuais/agradecimentos}
+\input{pre-textuais/epigrafe}
+
+\input{pre-textuais/resumo}
+
+\input{pre-textuais/abstract}
+
+\input{pre-textuais/lista-figuras}
+
+\cleardoublepage
+\input{pre-textuais/lista-tabelas}
+
+%Opcional  %
+\input{pre-textuais/lista-abreviaturas}
+
+\input{pre-textuais/lista-simbolos}
+
+\input{pre-textuais/lista-algoritmos}
+
+\input{pre-textuais/lista-codigos} 
+%E seus códigos poderão ser inseridos assim: \begin{lstlisting}[language=Python, caption={Método da bisseção}] def bissecao(f, a, b, tol): ... \end{lstlisting}
+
+\cleardoublepage
+% Sumário
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\thispagestyle{empty}
+
+% ==========================================================
+% ELEMENTOS TEXTUAIS
+% ==========================================================
+
+\textual
+
+\input{capitulos/01-introducao}
+
+\input{capitulos/02-fundamentacao}
+
+\input{capitulos/03-metodologia}
+
+\input{capitulos/04-desenvolvimento}
+
+\input{capitulos/05-consideracoes-finais}
+
+% ==========================================================
+% ELEMENTOS PÓS-TEXTUAIS
+% ==========================================================
+
+\postextual
+
+\bibliography{referencias}
+
+\input{pos-textuais/glossario}
+\input{pos-textuais/apendices}
+\input{pos-textuais/anexos}
+
+\end{document}

@@ -1,0 +1,53 @@
+% ==========================================================
+% PACOTES DO TEMPLATE
+% ==========================================================
+
+% Codificação e fonte
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+
+% Geometria da página (margens ABNT)
+\usepackage[
+    a4paper,
+    top=3cm,
+    bottom=2cm,
+    left=3cm,
+    right=2cm
+]{geometry}
+
+% Formatação e qualidade tipográfica
+\usepackage{microtype}
+\usepackage{indentfirst}
+
+% Matemática
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+% Figuras, tabelas e PDFs externos
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\let\newfloat\undefined % Evita conflito entre abntex2 (memoir) e float/algorithm
+\usepackage{float}
+\usepackage{pdfpages}
+
+% Cores, listas e código-fonte
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+
+% Hiperlinks, algoritmos e referências cruzadas
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{cleveref}
+
+% Referências bibliográficas ABNT
+\usepackage[alf]{abntex2cite}
+
+% Utilitários
+\usepackage{lastpage}
+\usepackage{etoolbox}

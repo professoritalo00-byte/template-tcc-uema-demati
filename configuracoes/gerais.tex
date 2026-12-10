@@ -1,0 +1,86 @@
+% ==========================================================
+% CONFIGURAÇÕES GERAIS DO TEMPLATE
+% ==========================================================
+
+% ----------------------------------------------------------
+% Espaçamento entre linhas
+% ----------------------------------------------------------
+
+\OnehalfSpacing
+
+% ----------------------------------------------------------
+% Parágrafo
+% ----------------------------------------------------------
+
+\setlength{\parindent}{1.25cm}
+
+\setlength{\parskip}{0pt}
+
+% ----------------------------------------------------------
+% Cores do template
+% ----------------------------------------------------------
+
+\definecolor{UEMAAzul}{RGB}{0,70,127}
+
+\definecolor{CodigoFundo}{RGB}{245,245,245}
+
+\definecolor{CodigoComentario}{RGB}{80,80,80}
+
+\definecolor{AzulCaneta}{RGB}{41,5,195}
+
+% ----------------------------------------------------------
+% Configuração dos hiperlinks
+% ----------------------------------------------------------
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=AzulCaneta,
+    citecolor=AzulCaneta,
+    urlcolor=AzulCaneta,
+    filecolor=AzulCaneta,
+    pdftitle={\titulotcc},
+    pdfauthor={\nomeautor},
+    pdfsubject={Trabalho de Conclusão de Curso},
+    pdfkeywords={
+        Matemática;
+        LaTeX;
+        UEMA;
+        Trabalho de Conclusão de Curso
+    },
+    bookmarksdepth=4
+}
+
+% ----------------------------------------------------------
+% Sumário
+% ----------------------------------------------------------
+
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+% ----------------------------------------------------------
+% Formatação dos capítulos
+% ----------------------------------------------------------
+
+%\chapterstyle{default}
+
+% ----------------------------------------------------------
+% Ambiente de demonstração
+% ----------------------------------------------------------
+
+\newenvironment{demonstracao}
+{
+    \begin{proof}[Demonstração]
+}
+{
+    \end{proof}
+}
+
+% ----------------------------------------------------------
+% Configuração de listas
+% ----------------------------------------------------------
+
+\setlist{
+    topsep=0.3cm,
+    itemsep=0.1cm
+}
+

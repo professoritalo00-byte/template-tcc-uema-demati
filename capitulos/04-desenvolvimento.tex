@@ -1,0 +1,171 @@
+\chapter{Guia de Utilização e Recursos do Template}\label{cap:guia}
+
+Este capítulo reúne exemplos práticos dos principais recursos configurados neste modelo e serve como referência rápida durante a escrita do Trabalho de Conclusão de Curso (TCC). Antes de gerar a versão final, substitua este arquivo pelos capítulos do seu trabalho.
+
+\section{Organização do projeto}\label{sec:organizacao}
+
+O modelo segue a arquitetura modular recomendada pela classe \abnTeX~\cite{abntex2}, separando as configurações técnicas do conteúdo textual:
+
+\begin{itemize}
+    \item \textbf{Arquivo principal (\texttt{principal.tex}):} centraliza os dados institucionais (título, autoria, orientação, curso e ano) e a chamada ordenada de todos os arquivos do documento.
+    \item \textbf{Pasta \texttt{configuracoes/}:} armazena o carregamento de pacotes (\texttt{pacotes.tex}), a formatação geral (\texttt{gerais.tex}) e os atalhos matemáticos (\texttt{comandos.tex}).
+    \item \textbf{Pasta \texttt{pre-textuais/}:} reúne capa, folha de rosto, ficha catalográfica, folha de aprovação, resumo, \textit{abstract} e listas.
+    \item \textbf{Pasta \texttt{capitulos/}:} concentra os capítulos textuais do TCC.
+    \item \textbf{Pasta \texttt{pos-textuais/} e \texttt{referencias.bib}:} contêm a base bibliográfica, além de apêndices, anexos e glossário opcionais.
+\end{itemize}
+
+\section{Citações e referências bibliográficas}
+
+As citações são gerenciadas automaticamente no padrão autor-data da ABNT~\cite{abnt2024nbr14724, uema2026manual}. Utilize \texttt{\textbackslash cite\{chave\}} para citações indiretas ao final da frase e \texttt{\textbackslash citeonline\{chave\}} quando o autor fizer parte da construção gramatical, como em \citeonline{knuth1984}.
+
+Citações diretas com mais de três linhas devem utilizar o ambiente \texttt{citacao}, que aplica recuo de 4\,cm, espaçamento simples e redução de fonte:
+
+\begin{citacao}
+O uso de um template padronizado permite que o estudante concentre seus esforços no rigor científico e na clareza da argumentação matemática, delegando ao sistema tipográfico o controle de margens, numeração, referências cruzadas e sumários.
+\end{citacao}
+
+\section{Recursos matemáticos}
+
+O arquivo \texttt{configuracoes/comandos.tex} disponibiliza atalhos para conjuntos numéricos (\texttt{\textbackslash N}, \texttt{\textbackslash Z}, \texttt{\textbackslash Q}, \texttt{\textbackslash R}, \texttt{\textbackslash C}) e operadores em português (\texttt{\textbackslash sen}, \texttt{\textbackslash tg}, \texttt{\textbackslash cotg}, \texttt{\textbackslash arctg}, \texttt{\textbackslash posto}, \texttt{\textbackslash diag}).
+
+\subsection{Equações, alinhamentos e matrizes}
+
+Expressões curtas entram no meio do parágrafo entre cifrões, como $f: [a,b] \to \R$ ou $\sen^2 x + \cos^2 x = 1$. Para equações numeradas, utilize \texttt{equation}:
+
+\begin{equation}\label{eq:tfc}
+    \int_{a}^{b} f(x)\,dx = F(b) - F(a),
+\end{equation}
+em que $F$ é uma primitiva de $f$ em $[a,b]$. Com os atalhos do template, basta escrever \texttt{\textbackslash refeq\{eq:tfc\}} para produzir \refeq{eq:tfc}.
+
+Para desenvolvimentos em várias linhas alinhados pelo sinal de igualdade, utilize \texttt{align}:
+
+\begin{align}
+    (a + b)^3 &= (a + b)(a + b)^2 \nonumber \\
+              &= (a + b)(a^2 + 2ab + b^2) \nonumber \\
+              &= a^3 + 3a^2b + 3ab^2 + b^3. \label{eq:cubo}
+\end{align}
+
+Funções por partes e matrizes utilizam os ambientes \texttt{cases} e \texttt{pmatrix}:
+
+\begin{equation}\label{eq:modulo}
+    |x| =
+    \begin{cases}
+        x,  & \text{se } x \ge 0, \\
+        -x, & \text{se } x < 0,
+    \end{cases}
+    \qquad \text{e} \qquad
+    A =
+    \begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22}
+    \end{pmatrix}.
+\end{equation}
+
+\subsection{Definições, teoremas, demonstrações e exemplos}
+
+O template inclui ambientes numerados automaticamente por capítulo (\texttt{definicao}, \texttt{teorema}, \texttt{lema}, \texttt{proposicao}, \texttt{corolario}, \texttt{exemplo}, \texttt{notamat} e \texttt{observacao}), além do ambiente \texttt{demonstracao}:
+
+\begin{definicao}[Número Par]
+    Diz-se que um número inteiro $n \in \Z$ é par se existe $k \in \Z$ tal que $n = 2k$.
+\end{definicao}
+
+\begin{teorema}
+    Se $n \in \Z$ é um número par, então $n^2$ também é par.
+\end{teorema}
+
+\begin{demonstracao}
+    Como $n$ é par, existe $k \in \Z$ tal que $n = 2k$. Elevando ambos os membros ao quadrado, obtém-se:
+    \[
+        n^2 = (2k)^2 = 4k^2 = 2(2k^2).
+    \]
+    Fazendo $m = 2k^2 \in \Z$, conclui-se que $n^2 = 2m$; logo, $n^2$ é par.
+\end{demonstracao}
+
+\begin{exemplo}
+    Para $n = 6 = 2 \cdot 3$, tem-se $n^2 = 36 = 2 \cdot 18$.
+\end{exemplo}
+
+\begin{observacao}
+    Para referenciar seções, figuras e tabelas, o modelo também oferece os comandos \texttt{\textbackslash refsec}, \texttt{\textbackslash reffig} e \texttt{\textbackslash reftab}, como em \refsec{sec:organizacao}.
+\end{observacao}
+
+\section{Tabelas e figuras}
+
+A \reftab{tab:ambientes} exemplifica uma tabela formatada com o pacote \texttt{booktabs}, seguindo o padrão de título acima e indicação de fonte abaixo.
+
+\begin{table}[htb]
+    \centering
+    \caption{Principais comandos e ambientes configurados no template.}
+    \label{tab:ambientes}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Comando / Ambiente} & \textbf{Finalidade principal} \\
+        \midrule
+        \texttt{\textbackslash R, \textbackslash Z, \textbackslash N} & Atalhos para conjuntos numéricos \\
+        \texttt{equation} / \texttt{align} & Equações numeradas e alinhadas \\
+        \texttt{teorema} / \texttt{demonstracao} & Resultados formais e provas \\
+        \texttt{citacao} & Citação direta longa (mais de três linhas) \\
+        \texttt{algorithm} / \texttt{lstlisting} & Pseudocódigos e códigos-fonte \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (2026).}
+\end{table}
+
+Para figuras, insira o arquivo de imagem na pasta \texttt{figuras/} e utilize \texttt{\textbackslash includegraphics}, conforme ilustrado na \reffig{fig:exemplo}.
+
+\begin{figure}[htb]
+    \centering
+    \caption{Exemplo de espaço reservado para inserção de figuras ou gráficos.}
+    \label{fig:exemplo}
+    % Substitua o bloco \fbox abaixo pela sua imagem real:
+    % \includegraphics[width=0.65\textwidth]{figuras/sua-imagem.png}
+    \fbox{%
+        \parbox{0.65\textwidth}{%
+            \centering
+            \vspace{1.2cm}
+            \textbf{Área destinada à figura}\\[0.2cm]
+            {\small Substitua este quadro pelo comando \texttt{\textbackslash includegraphics}.}
+            \vspace{1.2cm}
+        }%
+    }
+    \fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+\section{Algoritmos e códigos-fonte}
+
+Para trabalhos que envolvam métodos numéricos, simulações ou implementações computacionais, o modelo oferece suporte nativo a pseudocódigos (Algoritmo~\ref{alg:euclides}) e a códigos-fonte (Código~\ref{cod:bissecao}). Caso esses elementos não sejam empregados na pesquisa, basta comentar a chamada das respectivas listas no arquivo \texttt{principal.tex}.
+
+\begin{algorithm}[H]
+    \caption{Algoritmo de Euclides para o máximo divisor comum}
+    \label{alg:euclides}
+    \begin{algorithmic}[1]
+        \Require Inteiros positivos $a, b \in \N$
+        \Ensure $\mathrm{mdc}(a, b)$
+        \While{$b \neq 0$}
+            \State $r \gets a \bmod b$
+            \State $a \gets b$
+            \State $b \gets r$
+        \EndWhile
+        \State \Return $a$
+    \end{algorithmic}
+\end{algorithm}
+
+\begin{lstlisting}[language=Python, caption={Implementação simples do método da bisseção}, label={cod:bissecao}]
+def bissecao(f, a, b, tol=1e-6):
+    while (b - a) / 2.0 > tol:
+        m = (a + b) / 2.0
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return (a + b) / 2.0
+\end{lstlisting}
+
+\section{Checklist antes da entrega final}
+
+\begin{enumerate}
+    \item Atualizar seus dados pessoais e institucionais em \texttt{principal.tex}.
+    \item Revisar os arquivos em \texttt{pre-textuais/} (capa, resumo, \textit{abstract} e listas).
+    \item Substituir este capítulo demonstrativo pelos capítulos do seu TCC.
+    \item Conferir se todas as obras citadas constam em \texttt{referencias.bib} e se não há avisos de referências indefinidas (\texttt{??}).
+\end{enumerate}
